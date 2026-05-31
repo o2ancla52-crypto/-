@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Query Trends</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div id="exportWrapper" class="export-wrapper">
+      <div class="header-title-block">
+        <p class="header-title" aria-label="Shark NINJA Query Trends">
+          <span class="title-brand">
+            <span class="brand-shark">Shark</span><span class="brand-ninja">NINJA</span>
+          </span>
+          <span class="title-divider" aria-hidden="true"></span>
+          <span class="title-query">Query Trends</span>
+        </p>
+        <p class="header-subtitle" id="exportSubtitle"></p>
+      </div>
+
+      <div class="header-toolbar">
+        <div class="filter-group">
+          <label for="filterCategory">카테고리</label>
+          <select id="filterCategory" class="toolbar-control">
+            <option value="">전체</option>
+          </select>
+        </div>
+        <div class="filter-group filter-group--date">
+          <label for="filterDateFrom">기간</label>
+          <div class="date-inputs">
+            <input type="date" id="filterDateFrom" class="toolbar-control" aria-label="시작일" />
+            <span class="date-sep">~</span>
+            <input type="date" id="filterDateTo" class="toolbar-control" aria-label="종료일" />
+          </div>
+        </div>
+        <div class="filter-group filter-group--export">
+          <label for="exportFormat">저장</label>
+          <div class="export-row">
+            <select id="exportFormat" class="toolbar-control">
+              <option value="png">PNG 저장</option>
+              <option value="pdf">PDF 저장</option>
+            </select>
+            <button type="button" id="btnExport" class="btn btn-export toolbar-control" disabled>저장</button>
+          </div>
+        </div>
+        <div class="filter-group filter-group--action">
+          <label class="toolbar-label-spacer" aria-hidden="true">&nbsp;</label>
+          <button type="button" id="btnReload" class="btn btn-refresh toolbar-control" disabled>데이터 새로고침</button>
+        </div>
+      </div>
+
+      <main class="dashboard" id="dashboard"></main>
+    </div>
+
+    <div id="loadError" class="error-banner hidden" role="alert"></div>
+    <div id="loadingState" class="loading-state hidden">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>구글 시트 데이터를 불러오는 중…</p>
+    </div>
+  </div>
+  <script src="app.js?v=8"></script>
+</body>
+</html>
